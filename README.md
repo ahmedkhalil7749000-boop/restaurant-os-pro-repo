@@ -1,23 +1,24 @@
 # Restaurant OS Pro
 
-نظام إدارة مطاعم بواجهة عربية (RTL) — React + Vite + Supabase.
-Arabic RTL restaurant management app: POS, menu items, inventory, purchases, waste, suppliers, daily closing, reports, JSON backup.
+نظام إدارة مطاعم بواجهة عربية (RTL) — React + Vite + Supabase (اختياري).
 
-## Quick start
+## الميزات
+- نقطة بيع، أصناف، مخزون، مشتريات، هدر، موردون
+- لوحة تحكم: مبيعات اليوم، الأكثر مبيعاً، توزيع طرق الدفع
+- إقفال يومي مع طباعة التقرير
+- تصدير المبيعات CSV (يفتح في Excel بالعربية) + نسخة JSON كاملة
+- حذف السجلات مع تأكيد
+- وضع تجريبي محلي (localStorage) عند عدم وجود مفاتيح Supabase
+
+## التشغيل
 ```bash
 npm install
-cp .env.example .env   # add your Supabase URL + anon key (optional)
+cp .env.example .env   # مفاتيح Supabase (اختياري)
 npm run dev
 ```
-Run `supabase/schema.sql` in the Supabase SQL Editor to create tables.
-Without Supabase keys the app runs in **local demo mode** (data saved in the browser's localStorage).
 
-## Stack
-JavaScript (React 18, Vite 6) · SQL (PostgreSQL / Supabase) · GitHub Actions CI
+## الحالة
+MVP. الوصفات وخصم المخزون والتعديل والفواتير وتسجيل الدخول (Supabase Auth) واختبارات الدوال موجودة. شغّل `supabase/recipes.sql`. غير مكتمل: عزل متعدد المستأجرين (RLS لكل مطعم)، اختبارات الواجهة.
 
-## Status: MVP
-Not yet production-ready. Still missing: login UI, multi-tenant isolation, recipe editor, edit/delete, invoice printing, automated tests.
-`supabase/hardening.sql` contains a draft RLS policy and an atomic `record_sale` function (untested; needs the login UI first).
-
-## License
-MIT
+## الرخصة
+رخصة تجارية — انظر ملف LICENSE.
